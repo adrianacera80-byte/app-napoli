@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AIDI Edicolante — Napoli, dove sei finita?</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════
+     PIXEL-ART BACKGROUND (fixed, decorative)
+     ════════════════════════════════════════════════ -->
+<div class="bg" aria-hidden="true">
+  <div class="bg__sky"></div>
+
+  <!-- Drifting clouds -->
+  <div class="cloud cloud-a"></div>
+  <div class="cloud cloud-b"></div>
+  <div class="cloud cloud-c"></div>
+
+  <!-- Mountains — inline SVG for full snow-cap control -->
+  <svg class="bg__mountains"
+       viewBox="0 0 400 220"
+       preserveAspectRatio="xMidYMax slice"
+       xmlns="http://www.w3.org/2000/svg">
+    <!-- Far mountains (lighter) -->
+    <polygon points="-20,220  70,55  160,220" fill="#C6D8E8"/>
+    <polygon points="  44,123  70,55   96,123" fill="rgba(255,255,255,.86)"/>
+    <polygon points="240,220 320,45  400,220" fill="#BCCDE0"/>
+    <polygon points=" 294,117 320,45  346,117" fill="rgba(255,255,255,.86)"/>
+    <!-- Near mountains (darker) -->
+    <polygon points="  10,220 150,18  290,220" fill="#96B2CC"/>
+    <polygon points=" 112,104 150,18  188,104" fill="rgba(255,255,255,.90)"/>
+    <polygon points=" 170,220 295,38  420,220" fill="#A3BAD0"/>
+    <polygon points=" 258,112 295,38  332,112" fill="rgba(255,255,255,.88)"/>
+  </svg>
+
+  <!-- Ground layers -->
+  <div class="bg__ground-top"></div>
+  <div class="bg__ground"></div>
+
+  <!-- Pixel trees -->
+  <div class="tree t1"><div class="tree__top"></div><div class="tree__trunk"></div></div>
+  <div class="tree t2"><div class="tree__top"></div><div class="tree__trunk"></div></div>
+  <div class="tree t3"><div class="tree__top"></div><div class="tree__trunk"></div></div>
+  <div class="tree t4"><div class="tree__top"></div><div class="tree__trunk"></div></div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════
+     APP
+     ════════════════════════════════════════════════ -->
+<div class="app" id="app">
+
+  <!-- Header -->
+  <header class="header">
+    <span class="logo">AIDI</span>
+  </header>
+
+  <!-- Goat mascot — always visible, overlaps card top -->
+  <div class="goat-wrap">
+    <img class="goat-img"
+         src="./capretta.png"
+         alt="La Capretta AIDI"
+         draggable="false">
+  </div>
+
+
+  <!-- ─────────────────────────────────────────────
+       SCHERMATA 1 — Napoli, dove sei finita?
+       ───────────────────────────────────────────── -->
+  <section class="screen active" id="s1" aria-label="Schermata 1 di 4">
+    <div class="card" id="card1">
+
+      <h1 class="question">
+        NAPOLI,<br>
+        <span class="red">DOVE SEI FINITA?</span>
+      </h1>
+
+      <div class="field">
+        <textarea
+          id="a1"
+          placeholder="Scrivi qui la tua risposta..."
+          rows="4"
+          aria-label="La tua risposta"></textarea>
+      </div>
+
+      <!-- Cycling inspiration hints -->
+      <div class="tips" id="tips1" aria-live="polite" aria-atomic="true"></div>
+
+      <button class="btn btn--red" onclick="go(2)">AVANTI &rsaquo;</button>
+    </div>
+  </section>
+
+
+  <!-- ─────────────────────────────────────────────
+       SCHERMATA 2 — Perché?
+       ───────────────────────────────────────────── -->
+  <section class="screen" id="s2" aria-label="Schermata 2 di 4">
+    <div class="card" id="card2">
+
+      <h1 class="question">
+        E <span class="red">PERCHÉ</span>?
+      </h1>
+
+      <div class="field">
+        <textarea
+          id="a2"
+          placeholder="Raccontaci di più..."
+          rows="4"
+          aria-label="La tua risposta"></textarea>
+      </div>
+
+      <div class="tips" id="tips2" aria-live="polite" aria-atomic="true"></div>
+
+      <button class="btn btn--red" onclick="go(3)">AVANTI &rsaquo;</button>
+    </div>
+  </section>
+
+
+  <!-- ─────────────────────────────────────────────
+       SCHERMATA 3 — Badge + Rivelazione
+       ───────────────────────────────────────────── -->
+  <section class="screen" id="s3" aria-label="Schermata 3 di 4">
+    <div class="card">
+      <div class="badge-screen">
+
+        <!-- 1. Testo principale (prima del badge) -->
+        <p class="mission-text">
+          Grazie per aver preso parte a questa
+          <strong>redazione urbana</strong>
+          composta da: me, te, la mia
+          <strong>assistente capra</strong>
+          e <strong>Cratèra</strong>.
+          Hai vinto il <strong>badge</strong>!
+        </p>
+
+        <!-- 2. Badge pixel-art — salva il tuo file come ./badge.png -->
+        <img class="badge-img"
+             src="./badge.png"
+             alt="Missione Urbana Completata — Badge di partecipazione">
+
+      </div>
+      <button class="btn btn--red" onclick="go(4)">CONTINUA &rsaquo;</button>
+    </div>
+  </section>
+
+
+  <!-- ─────────────────────────────────────────────
+       SCHERMATA 4 — Email / Sorpresa
+       ───────────────────────────────────────────── -->
+  <section class="screen" id="s4" aria-label="Schermata 4 di 4">
+    <div class="card">
+      <div class="email-block">
+
+        <p class="message-recap">
+          Alle <strong>18:00 in punto</strong> esce
+          la nostra prima <strong>edizione&nbsp;0</strong>.
+          Vuoi che te la inviamo o aspetti?
+        </p>
+
+        <p class="email-label">Lascia qui la tua email:</p>
+
+        <input
+          type="email"
+          id="emailInput"
+          placeholder="la-tua@email.it"
+          autocomplete="email"
+          inputmode="email"
+          aria-label="Il tuo indirizzo email">
+
+        <button class="btn btn--red" onclick="submitEmail()">
+          INVIAMI L'EDIZIONE 0 ✓
+        </button>
+
+        <button class="btn btn--ghost" onclick="go(5)">
+          Ci vediamo alle 18:00
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─────────────────────────────────────────────
+       SCHERMATA 5 — Successo / Arrivederci
+       ───────────────────────────────────────────── -->
+  <section class="screen" id="s5" aria-label="Completato">
+    <div class="card">
+      <div class="success-body">
+
+        <span class="success-burst" aria-hidden="true">✨</span>
+
+        <h1 class="question">
+          A PRESTO!<br>
+          <span class="red">CI SIAMO.</span>
+        </h1>
+
+        <p class="success-text">
+          La sorpresa ti sta aspettando.<br>
+          Torna qui alle diciotto.<br>
+          L'edizione 0 è quasi pronta.
+        </p>
+
+        <div class="success-clock" aria-label="Appuntamento alle 18:00">18:00</div>
+
+      </div>
+    </div>
+  </section>
+
+</div><!-- /app -->
+
+
+<!-- Script -->
+<script src="script.js"></script>
+</body>
+</html>

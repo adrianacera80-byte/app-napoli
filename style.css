@@ -1,0 +1,531 @@
+/* ═══════════════════════════════════════════════════
+   AIDI EDICOLANTE — style.css
+   ═══════════════════════════════════════════════════ */
+
+/* ── 1. RESET & DESIGN TOKENS ───────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --sky-hi:    #87D4FF;
+  --sky-lo:    #4AADEE;
+  --mt-far:    #C6D8E8;
+  --mt-mid:    #96B2CC;
+  --mt-near:   #A3BAD0;
+  --grass:     #5CC25C;
+  --grass-dk:  #4A9A4A;
+  --dirt:      #7B5E3A;
+  --white:     #FFFFFF;
+  --dark:      #1A1A2E;
+  --red:       #E63946;
+  --red-dk:    #B02A34;
+  --ff-px:     'Press Start 2P', monospace;
+  --ff-bd:     'Space Grotesk', sans-serif;
+  --card-sh:   5px 5px 0 rgba(26, 26, 46, .85);
+  --btn-sh-r:  4px 4px 0 var(--red-dk);
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--ff-bd);
+  background: var(--sky-lo);
+}
+
+/* ── 2. PIXEL-ART BACKGROUND ────────────────────── */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg__sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--sky-hi) 0%, var(--sky-lo) 100%);
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, .82);
+  border-radius: 3px;
+  animation: drift linear infinite;
+}
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: inherit;
+}
+
+.cloud-a { top: 7%;  left: -60px; width: 52px; height: 13px; animation-duration: 28s; animation-delay: -6s; }
+.cloud-a::before { width: 30px; height: 13px; top: -11px; left: 10px; }
+.cloud-a::after  { width: 16px; height: 9px;  top: -7px;  right: 6px; }
+
+.cloud-b { top: 13%; left: -80px; width: 66px; height: 16px; animation-duration: 38s; animation-delay: -18s; }
+.cloud-b::before { width: 38px; height: 16px; top: -13px; left: 12px; }
+.cloud-b::after  { width: 22px; height: 11px; top: -8px;  left: 4px; }
+
+.cloud-c { top: 4%;  left: -50px; width: 42px; height: 10px; animation-duration: 32s; animation-delay: -25s; opacity: .7; }
+.cloud-c::before { width: 22px; height: 10px; top: -8px; left: 8px; }
+
+@keyframes drift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(100vw + 100px)); }
+}
+
+.bg__mountains {
+  position: absolute;
+  bottom: 21%;
+  left: 0; right: 0;
+  width: 100%;
+  height: 50%;
+}
+
+.bg__ground-top {
+  position: absolute;
+  bottom: 21%;
+  left: 0; right: 0;
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--grass) 0, var(--grass) 16px,
+    #70D070 16px, #70D070 32px
+  );
+}
+
+.bg__ground {
+  position: absolute;
+  bottom: 0;
+  left: 0; right: 0;
+  height: 21%;
+  background: var(--grass-dk);
+}
+.bg__ground::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 38%;
+  background: var(--dirt);
+}
+
+.tree {
+  position: absolute;
+  bottom: 21%;
+}
+.tree__top {
+  width: 0; height: 0;
+  border-left:  9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 20px solid #2E7D32;
+  margin: 0 auto;
+}
+.tree__trunk {
+  width: 6px; height: 7px;
+  background: #6D4C41;
+  margin: 0 auto;
+}
+.t1 { left: 4%; }
+.t2 { left: 11%; transform: scale(.75); }
+.t3 { right: 6%; }
+.t4 { right: 14%; transform: scale(.8); }
+
+/* ── 3. SCROLLABLE APP WRAPPER ──────────────────── */
+.app {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px;
+  /* Aumentato il padding-top per evitare che teste alte vengano tagliate dallo schermo */
+  padding-top: max(24px, env(safe-area-inset-top)); 
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── 4. HEADER ──────────────────────────────────── */
+.header {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0 2px;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-family: var(--ff-px);
+  font-size: 14px;
+  color: var(--white);
+  text-shadow: 2px 2px 0 var(--dark);
+  letter-spacing: 4px;
+}
+
+/* ── 5. GOAT MASCOT ─────────────────────────────── */
+.goat-wrap {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  /* Modificato: invece di un'altezza fissa, diamo un min-height abbondante */
+  min-height: 140px; 
+  flex-shrink: 0;
+  position: relative;
+  z-index: 5;
+  margin-top: 10px; /* Più spazio in alto */
+  background: transparent; 
+  border: none;
+  box-shadow: none;
+}
+
+.goat-img {
+  /* Modificato: limitiamo l'altezza massima per evitare caprette giganti */
+  max-width: 160px;
+  max-height: 150px;
+  width: auto;
+  height: auto;
+  display: block;
+  background: transparent;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .20));
+  animation: goatFloat 3.6s ease-in-out infinite;
+  transform-origin: bottom center;
+  margin-bottom: -24px; 
+  position: relative;
+  z-index: 6;
+}
+
+@keyframes goatFloat {
+  0%   { transform: translateY(0px)   rotate(-1.5deg) scale(1);    }
+  30%  { transform: translateY(-9px)  rotate( 0.8deg) scale(1.02); }
+  65%  { transform: translateY(-4px)  rotate(-0.4deg) scale(1.01); }
+  100% { transform: translateY(0px)   rotate(-1.5deg) scale(1);    }
+}
+
+/* ── 6. CARD ────────────────────────────────────── */
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--white);
+  border: 3px solid var(--dark);
+  border-radius: 22px;
+  box-shadow: var(--card-sh);
+  padding: 36px 20px 22px;
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 22px; right: 22px;
+  height: 4px;
+  background: var(--red);
+  border-radius: 0 0 3px 3px;
+}
+
+/* ── 7. QUESTION HEADING ────────────────────────── */
+.question {
+  font-family: var(--ff-px);
+  font-size: 11px;
+  line-height: 2.1;
+  text-align: center;
+  color: var(--dark);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.question .red { color: var(--red); }
+
+/* ── 8. TEXTAREA ────────────────────────────────── */
+.field {
+  position: relative;
+  margin-bottom: 4px;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 108px;
+  background: #F6F6F9;
+  border: 2px solid #DDDDE8;
+  border-radius: 14px;
+  padding: 14px;
+  font-family: var(--ff-bd);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--dark);
+  resize: none;
+  outline: none;
+  -webkit-appearance: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+textarea::placeholder { color: #BABACF; }
+textarea:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, .12);
+  background: var(--white);
+}
+
+/* ── 9. SUGGESTIONS ─────────────── */
+.tips {
+  position: relative;
+  height: 32px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.tip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-style: italic;
+  color: #9696AC;
+  text-align: center;
+  padding: 0 6px;
+  line-height: 1.4;
+  opacity: 0;
+  transition: opacity .85s ease;
+  pointer-events: none;
+}
+.tip::before {
+  content: '💡';
+  font-style: normal;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.tip.on { opacity: 1; }
+
+/* ── 10. BUTTONS ────────────────────────────────── */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 15px 24px;
+  border-radius: 50px;
+  font-family: var(--ff-px);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition: transform .1s, box-shadow .1s;
+}
+.btn:active { transform: translate(3px, 3px); }
+
+.btn--red {
+  background: var(--red);
+  color: var(--white);
+  border: 3px solid var(--red-dk);
+  box-shadow: var(--btn-sh-r);
+  margin-top: 4px;
+}
+.btn--red:active { box-shadow: 1px 1px 0 var(--red-dk); }
+
+.btn--ghost {
+  background: transparent;
+  color: #ABABBB;
+  border: 2px solid #DDDDE8;
+  box-shadow: 2px 2px 0 #DDDDE8;
+  font-size: 8px;
+  margin-top: 10px;
+  letter-spacing: .5px;
+}
+.btn--ghost:active { box-shadow: none; }
+
+/* ── 11. SCREEN MANAGEMENT ────────── */
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 420px;
+  flex-direction: column;
+  animation: slideIn .32s cubic-bezier(.25, .46, .45, .94);
+}
+.screen.active { display: flex; }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(36px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── 12. SCREEN 3 — BADGE ───────────────────────── */
+.badge-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 4px 0 8px;
+}
+
+.mission-text {
+  font-family: var(--ff-bd);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--dark);
+  padding: 0 4px;
+  margin-bottom: 20px;
+}
+
+.badge-img {
+  max-width: 180px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 15px;
+  animation: badgeDrop .6s cubic-bezier(.36, .07, .19, .97) both,
+             badgeFloat 4s ease-in-out .7s infinite;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .28));
+  color: red; 
+  font-weight: bold;
+  text-align: center;
+}
+
+@keyframes badgeDrop {
+  from { opacity: 0; transform: scale(.65) translateY(-16px); }
+  to   { opacity: 1; transform: scale(1)   translateY(0); }
+}
+
+@keyframes badgeFloat {
+  0%, 100% { transform: translateY(0);   }
+  50%      { transform: translateY(-5px); }
+}
+
+/* ── 13. SCREEN 4 — EMAIL ───────────────────────── */
+.email-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.message-recap {
+  font-family: var(--ff-bd);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.75;
+  text-align: center;
+  color: #575770;
+  padding: 0 4px;
+  margin-bottom: 18px;
+}
+.message-recap strong { color: var(--dark); font-weight: 700; }
+
+.email-label {
+  font-family: var(--ff-px);
+  font-size: 8px;
+  text-align: center;
+  color: #9696AC;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+input[type="email"] {
+  display: block;
+  width: 100%;
+  background: #F6F6F9;
+  border: 2px solid #DDDDE8;
+  border-radius: 14px;
+  padding: 14px;
+  font-family: var(--ff-bd);
+  font-size: 15px;
+  color: var(--dark);
+  outline: none;
+  -webkit-appearance: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+  margin-bottom: 4px;
+}
+input[type="email"]::placeholder { color: #BABACF; }
+input[type="email"]:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, .12);
+  background: var(--white);
+}
+input[type="email"].err {
+  border-color: var(--red);
+  animation: shake .4s ease;
+}
+
+/* ── 14. SCREEN 5 — SUCCESS ─────────────────────── */
+.success-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0 4px;
+  text-align: center;
+}
+
+.success-burst {
+  font-size: 52px;
+  animation: popIn .55s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+@keyframes popIn {
+  0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+  60%  { transform: scale(1.25) rotate(5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.success-text {
+  font-size: 14px;
+  color: #575770;
+  line-height: 1.75;
+  font-family: var(--ff-bd);
+  font-weight: 500;
+}
+
+.success-clock {
+  font-family: var(--ff-px);
+  font-size: 22px;
+  color: var(--red);
+  text-shadow: 2px 2px 0 rgba(176, 42, 52, .3);
+  animation: tickPulse 1s ease-in-out infinite;
+}
+
+@keyframes tickPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.07); }
+}
+
+/* ── 15. UTILITIES ──────────────────────────────── */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  18%      { transform: translateX(-7px); }
+  36%      { transform: translateX(7px); }
+  54%      { transform: translateX(-4px); }
+  72%      { transform: translateX(4px); }
+}
+
+.card.shake { animation: shake .42s ease; }
+
+/* ── 16. RESPONSIVE TWEAKS ──────────────────────── */
+@media (max-height: 620px) {
+  /* Modificati parametri anche per schermi piccoli in modo da non tagliare le corna */
+  .goat-img  { max-width: 130px; max-height: 120px; margin-bottom: -18px; }
+  .goat-wrap { min-height: 120px; margin-top: 5px; }
+  .card      { padding: 28px 16px 18px; }
+  .question  { font-size: 10px; margin-bottom: 12px; }
+  textarea   { min-height: 88px; }
+  .badge-img { max-width: 140px; }
+}
